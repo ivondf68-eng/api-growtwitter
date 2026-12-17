@@ -3,6 +3,7 @@ import { LoginDTO } from "../dtos/login.dto";
 import { CreateUserDTO, UpdateUserDTO } from "../dtos/user.dto";
 import { randomUUID } from "crypto";
 import { sessionDatabase } from "../database/session.database";
+import { JwtService } from "./jwt.service";
 
 
 class UserService{
@@ -114,19 +115,21 @@ class UserService{
             };
         }
 
-        const login = randomUUID();
+        // const login = randomUUID();
 
-        sessionDatabase.create(login, user.idUser);
+        // sessionDatabase.create(login, user.idUser);
 
-        const { senha, ...userData } = user;
+        // const { senha, ...userData } = user;
+
+        const token = new JwtService().createToken({ 
+            idUser: user.idUser, 
+            nome: user.nome 
+        });
 
         return {
             code: 200,
             message: "Login realizado com sucesso.",
-            data: {
-                ...userData,
-                login
-            }
+            data: token
         };
     }
 }
