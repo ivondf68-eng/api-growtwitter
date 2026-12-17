@@ -1,29 +1,32 @@
 import { Request, Response, NextFunction } from "express"
 import { handleError } from "../config/error.handler";
 import { sessionDatabase } from "../database/session.database";
+import { JwtService } from "../services/jwt.service";
 
 export class AuthMiddleware {
     public async loginMiddleware (req: Request, res: Response, next: NextFunction) {
         try {
-            const login = req.headers["login"];
 
-            if (!login || typeof login !== "string"){
+            // receber o token da requisição
+            const { authorization } = req.headers;
+            
+            if (!authorization) {
                 return res.status(400).send({
-                    code: 400,
-                    message: "Usuário não autenticado."
+                    ok: false,
+                    message: "Token não informado"
                 });
             }
 
-            const idUser = await sessionDatabase.findUserByLogin(login);
+            // decodificar e validar o token
+            const payload = new JwtService().validateToken(authorization);
 
-            if (!idUser) {
-                return res.status(400).send({
-                    code: 400,
-                    message: "Usuário inválido."
+            // retornar erro 401 se token inválido
+            if(payload === null){
+                return res.status(401).send({
+                    ok: false,
+                    message: "O token informado é inválido"
                 });
             }
-
-            res.locals.idUser = idUser;
 
             next();
             
