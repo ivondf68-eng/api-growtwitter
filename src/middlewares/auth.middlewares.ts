@@ -1,6 +1,5 @@
 import { Request, Response, NextFunction } from "express"
 import { handleError } from "../config/error.handler";
-import { sessionDatabase } from "../database/session.database";
 import { JwtService } from "../services/jwt.service";
 
 export class AuthMiddleware {
@@ -27,6 +26,11 @@ export class AuthMiddleware {
                     message: "O token informado é inválido"
                 });
             }
+
+            // idUser => ID informado na rota
+            // payload.idUser => ID do usuário logado
+            
+            res.locals.idUser = payload.idUser;
 
             next();
             
