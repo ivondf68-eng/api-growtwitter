@@ -66,6 +66,15 @@ class FollowService {
             };
         }
 
+        const followExistente = await repository.findFollow(data);
+
+        if (!followExistente) {
+            return {
+                code: 404,
+                message: "Você não segue este usuário."
+            };
+        }
+
         const follow = await repository.deleteFollow(data);
 
         return {
