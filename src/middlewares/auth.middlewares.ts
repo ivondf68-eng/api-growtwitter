@@ -10,7 +10,7 @@ export class AuthMiddleware {
             const { authorization } = req.headers;
             
             if (!authorization) {
-                return res.status(400).send({
+                return res.status(401).send({
                     ok: false,
                     message: "Token não informado"
                 });
@@ -31,6 +31,7 @@ export class AuthMiddleware {
             // payload.idUser => ID do usuário logado
             
             res.locals.idUser = payload.idUser;
+            res.locals.jti = payload.jti;
 
             next();
             
