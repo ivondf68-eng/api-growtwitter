@@ -1,8 +1,6 @@
 import { repository } from "../database/prisma.database";
 import { LoginDTO } from "../dtos/login.dto";
 import { CreateUserDTO, UpdateUserDTO } from "../dtos/user.dto";
-import { randomUUID } from "crypto";
-import { sessionDatabase } from "../database/session.database";
 import { JwtService } from "./jwt.service";
 
 
@@ -114,12 +112,6 @@ class UserService{
                 message: "Senha incorreta"
             };
         }
-
-        // const login = randomUUID();
-
-        // sessionDatabase.create(login, user.idUser);
-
-        // const { senha, ...userData } = user;
 
         const token = new JwtService().createToken({ 
             idUser: user.idUser, 
