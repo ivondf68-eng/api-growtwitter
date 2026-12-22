@@ -1,7 +1,7 @@
 import { Request, Response } from "express";
 import { handleError } from "../config/error.handler";
 import { userService } from "../services/user.service";
-import { sessionDatabase } from "../database/session.database";
+import { JwtService } from "../services/jwt.service";
 
 
 class LoginController {
@@ -21,9 +21,10 @@ class LoginController {
 
     public async logout(req: Request, res: Response) {
         try {
-            const login = req.headers["login"] as string;
+            const { jti } = res.locals;
 
-            sessionDatabase.delete(login);  
+            new JwtService().revokeToken(jti);
+            const login = req.headers["login"] as string;
 
             return res.status(200).send({
                 code: 200,
