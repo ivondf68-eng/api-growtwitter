@@ -24,7 +24,6 @@ class LoginController {
             const { jti } = res.locals;
 
             new JwtService().revokeToken(jti);
-            const login = req.headers["login"] as string;
 
             return res.status(200).send({
                 code: 200,
