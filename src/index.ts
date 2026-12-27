@@ -8,7 +8,15 @@ import feedRoutes from './routes/feed.routes';
 import loginRoutes from './routes/login.routes';
 import logoutRoutes from './routes/logout.routes';
 
+import cors from "cors";
+
 const app = express();
+
+app.use(cors({
+    origin: "http://localhost:5173",
+    allowedHeaders: ["Content-Type", "Authorization"]
+}));
+
 app.use(express.json());
 
 app.use("/users", userRoutes);
