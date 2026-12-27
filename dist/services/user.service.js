@@ -2,8 +2,7 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.userService = void 0;
 const prisma_database_1 = require("../database/prisma.database");
-const crypto_1 = require("crypto");
-const session_database_1 = require("../database/session.database");
+const jwt_service_1 = require("./jwt.service");
 class UserService {
     async create(data) {
         const user = await prisma_database_1.repository.findUserByEmail(data.email);
@@ -92,16 +91,14 @@ class UserService {
                 message: "Senha incorreta"
             };
         }
-        const login = (0, crypto_1.randomUUID)();
-        session_database_1.sessionDatabase.create(login, user.idUser);
-        const { senha, ...userData } = user;
+        const token = new jwt_service_1.JwtService().createToken({
+            idUser: user.idUser,
+            nome: user.nome
+        });
         return {
             code: 200,
             message: "Login realizado com sucesso.",
-            data: {
-                ...userData,
-                login
-            }
+            data: token
         };
     }
 }

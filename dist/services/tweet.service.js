@@ -60,7 +60,7 @@ class TweetService {
         }
         if (tweet.idUser !== idUser) {
             return {
-                code: 400,
+                code: 403,
                 message: "Você não tem permissão para editar este Tweet."
             };
         }
@@ -87,7 +87,7 @@ class TweetService {
         }
         if (tweet.idUser !== idUser) {
             return {
-                code: 400,
+                code: 403,
                 message: "Você não tem permissão para excluir este Tweet."
             };
         }

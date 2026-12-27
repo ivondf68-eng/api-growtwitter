@@ -93,15 +93,7 @@ declare class UserService {
     } | {
         code: number;
         message: string;
-        data: {
-            login: `${string}-${string}-${string}-${string}-${string}`;
-            idUser: string;
-            nome: string;
-            email: string;
-            img: string;
-            dtCriacao: Date;
-            dtAtualizacao: Date;
-        };
+        data: string;
     }>;
 }
 export declare const userService: UserService;

@@ -53,6 +53,13 @@ class FollowService {
                 message: "Usuário seguido não encontrado."
             };
         }
+        const followExistente = await prisma_database_1.repository.findFollow(data);
+        if (!followExistente) {
+            return {
+                code: 404,
+                message: "Você não segue este usuário."
+            };
+        }
         const follow = await prisma_database_1.repository.deleteFollow(data);
         return {
             code: 200,

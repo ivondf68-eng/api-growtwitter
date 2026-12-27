@@ -3,7 +3,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.loginController = void 0;
 const error_handler_1 = require("../config/error.handler");
 const user_service_1 = require("../services/user.service");
-const session_database_1 = require("../database/session.database");
+const jwt_service_1 = require("../services/jwt.service");
 class LoginController {
     async login(req, res) {
         try {
@@ -17,8 +17,8 @@ class LoginController {
     }
     async logout(req, res) {
         try {
-            const login = req.headers["login"];
-            session_database_1.sessionDatabase.delete(login);
+            const { jti } = res.locals;
+            new jwt_service_1.JwtService().revokeToken(jti);
             return res.status(200).send({
                 code: 200,
                 message: "Logout realizado com sucesso."
