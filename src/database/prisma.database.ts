@@ -164,7 +164,55 @@ class GrowTwitterRepository {
                 }
             },
             include: {
-                replies: true
+                user: {
+                    select: {
+                        idUser: true,
+                        nome: true,
+                        img: true
+                    }
+                },
+                likes: {
+                    where: {
+                        idUser
+                    },
+                    select: {
+                        idUser: true
+                    }
+                },
+                _count: {
+                    select: {
+                        likes: true,
+                        replies: true
+                    }
+                },
+                replies: {
+                    include: {
+                        user: {
+                            select: {
+                                idUser: true,
+                                nome: true,
+                                img: true
+                            }
+                        },
+                        likes: {
+                            where: {
+                                idUser
+                            },
+                            select: {
+                                idUser: true
+                            }
+                        },
+                        _count: {
+                            select: {
+                                likes: true,
+                                replies: true
+                            }
+                        }
+                    },
+                    orderBy: {
+                        dtCriacao: "asc"
+                    }
+                }
             },
             orderBy: {
                 dtCriacao: 'desc'
