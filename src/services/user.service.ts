@@ -121,7 +121,11 @@ class UserService{
         return {
             code: 200,
             message: "Login realizado com sucesso.",
-            data: token
+            data: token,
+            user: {
+                idUser: user.idUser,
+                nome: user.nome
+            }
         };
     }
 }
