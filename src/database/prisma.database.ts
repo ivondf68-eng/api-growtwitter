@@ -147,21 +147,21 @@ class GrowTwitterRepository {
     }
 
     public async listFeed(idUser: string) {
-        const following = await prisma.follow.findMany({
-            where: {
-                idSeguidor: idUser
-            },
-            select: {
-                idSeguido: true
-            }
-        })
+        // const following = await prisma.follow.findMany({
+        //     where: {
+        //         idSeguidor: idUser
+        //     },
+        //     select: {
+        //         idSeguido: true
+        //     }
+        // })
 
         return await prisma.tweet.findMany({
             where: {
                 idTweetPai: null,
-                idUser: {
-                    in: [idUser, ...following.map(follow => follow.idSeguido)]
-                }
+                // idUser: {
+                //     in: [idUser, ...following.map(follow => follow.idSeguido)]
+                // }
             },
             include: {
                 user: {
