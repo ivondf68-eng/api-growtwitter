@@ -56,7 +56,7 @@ model Like {
   idTweet String @map("id_tweet")
 
   user  User  @relation(fields: [idUser], references: [idUser])
-  tweet Tweet @relation(fields: [idTweet], references: [idTweet])
+  tweet Tweet @relation(fields: [idTweet], references: [idTweet], onDelete: Cascade)
 
   dtCriacao DateTime @default(now()) @map("dt_criacao")
 
