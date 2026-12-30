@@ -43,7 +43,7 @@ model Tweet {
   user   User   @relation(fields: [idUser], references: [idUser])
 
   idTweetPai String? @map("id_tweet_pai")
-  tweet      Tweet?  @relation("TweetReplies", fields: [idTweetPai], references: [idTweet])
+  tweet      Tweet?  @relation("TweetReplies", fields: [idTweetPai], references: [idTweet], onDelete: Cascade)
   replies    Tweet[] @relation("TweetReplies")
 
   likes    Like[]
