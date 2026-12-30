@@ -20,6 +20,9 @@ class GrowTwitterRepository {
         return await prisma.user.findUnique({
             where: {
                 idUser
+            },
+            include: {
+                tweets: true
             }
         });
     }
