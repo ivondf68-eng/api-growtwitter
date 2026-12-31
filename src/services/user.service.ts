@@ -142,7 +142,8 @@ class UserService{
             data: token,
             user: {
                 idUser: user.idUser,
-                nome: user.nome
+                nome: user.nome,
+                img: user.img
             }
         };
     }
