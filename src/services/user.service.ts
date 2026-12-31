@@ -41,8 +41,8 @@ class UserService{
         }
     }
 
-    public async findById(idUser: string){
-        const user = await repository.findUserById(idUser);
+    public async findById(idUser: string, idUserLogged: string){
+        const user = await repository.findUserById(idUser, idUserLogged);
 
         if(!user){
             return {

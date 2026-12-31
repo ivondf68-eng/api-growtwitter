@@ -37,9 +37,10 @@ export class UserController {
 
     public async findById(req: Request<{ idUser: string }>, res: Response){
         try {
-            const idUser = res.locals.idUser;
+            const { idUser } = req.params;
+            const idUserLogged = res.locals.idUser;
 
-            const result = await userService.findById(idUser);
+            const result = await userService.findById(idUser, idUserLogged);
 
             return res.status(result.code).send(result);
         } catch(error: any){

@@ -16,13 +16,49 @@ class GrowTwitterRepository {
         return await prisma.user.findMany();
     }
 
-    public async findUserById(idUser: string){
+    public async findUserById(idUser: string, idUserLogged?: string){
         return await prisma.user.findUnique({
             where: {
                 idUser
             },
             include: {
-                tweets: true
+                tweets: {
+                    where: {
+                        idTweetPai: null
+                    },
+                    include: {
+                        user: {
+                            select: {
+                                idUser: true,
+                                nome: true,
+                                img: true
+                            }
+                        },
+                        likes: {
+                            where: idUserLogged ? { idUser: idUserLogged } : {}
+                        },
+                        _count: {
+                            select: {
+                                likes: true,
+                                replies: true
+                            }
+                        },
+                        replies: {
+                            include: {
+                                user: true,
+                                likes: {
+                                    where: idUserLogged ? { idUser: idUserLogged } : {}
+                                },
+                                _count: {
+                                    select: {
+                                        likes: true,
+                                        replies: true
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
             }
         });
     }
