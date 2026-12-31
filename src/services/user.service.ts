@@ -51,10 +51,28 @@ class UserService{
             }
         }
 
+        const { email, senha, ...userData } = user;
+
+        const isFollowing = await (async() => {
+            if(idUser !== idUserLogged){
+                const follow = await repository.findFollow({idSeguidor: idUserLogged, idSeguido: idUser});
+                if(follow){
+                    return true;
+                }
+                return false;
+            }
+            else{
+                return false;
+            }
+        })();
+
         return{
             code: 200,
             message: "Usuário encontrado",
-            data: user
+            data: {
+                ...userData,
+                isFollowing
+            }
         }
     }
 

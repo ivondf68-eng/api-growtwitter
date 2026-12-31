@@ -45,7 +45,13 @@ class GrowTwitterRepository {
                         },
                         replies: {
                             include: {
-                                user: true,
+                                user: {
+                                    select: {
+                                        idUser: true,
+                                        nome: true,
+                                        img: true
+                                    }
+                                },
                                 likes: {
                                     where: idUserLogged ? { idUser: idUserLogged } : {}
                                 },
